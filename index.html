@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estadísticas de GitHub</title>
+  <meta name="description" content="Perfil, lenguajes, repositorios y actividad pública de cualquier usuario de GitHub.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Estadísticas de GitHub</h1>
+    <form id="buscador" role="search">
+      <label for="usuario" class="oculto">Usuario de GitHub</label>
+      <input id="usuario" type="search" placeholder="Usuario de GitHub" autocomplete="off" spellcheck="false" maxlength="39">
+      <button type="submit">Buscar</button>
+    </form>
+  </header>
+  <main>
+    <p id="estado" role="status"></p>
+    <div id="contenido" hidden>
+      <section id="perfil" class="tarjeta"></section>
+      <section id="totales" class="totales" aria-label="Totales"></section>
+      <section class="tarjeta">
+        <h2>Lenguajes más usados</h2>
+        <p class="nota">Lenguaje principal de cada repositorio propio (sin forks).</p>
+        <ul id="lenguajes" class="barras"></ul>
+      </section>
+      <section class="tarjeta">
+        <div class="cabecera">
+          <h2>Repositorios</h2>
+          <label>Ordenar por
+            <select id="orden">
+              <option value="actualizado">Última actualización</option>
+              <option value="estrellas">Estrellas</option>
+              <option value="nombre">Nombre</option>
+            </select>
+          </label>
+        </div>
+        <ul id="repos" class="repos"></ul>
+      </section>
+      <div class="dos">
+        <section class="tarjeta"><h2>Commits recientes</h2><ul id="commits" class="lista"></ul></section>
+        <section class="tarjeta"><h2>Actividad pública</h2><ul id="eventos" class="lista"></ul></section>
+      </div>
+    </div>
+  </main>
+  <footer>Datos de la API pública de GitHub.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
